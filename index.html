@@ -83,6 +83,16 @@ table.bud tr.tot td{font-weight:700;background:#f5f6fb}
 .checker{background:conic-gradient(#e9ecf5 25%,#fff 0 50%,#e9ecf5 0 75%,#fff 0) 0 0/16px 16px}
 canvas#srcc{width:100%;border-radius:12px;border:1px solid var(--line);touch-action:none;display:none;background:#eee}
 input[type=range]{width:100%}
+@media screen and (max-width:520px){header.top small{display:none}header.top .in{gap:8px;padding:10px 12px}header.top b{font-size:15px}header.top .lnk{padding:7px 9px;font-size:12px}}
+@media screen and (max-width:700px){
+ .letter{width:100%;min-height:0;padding:20px 16px 18px;margin:0 0 14px}
+ .lh{gap:12px}.lh img{width:64px;height:64px}.lh .nm{font-size:17px}.lh .sl{font-size:10px;letter-spacing:1.6px}.lh .ad{font-size:10px}
+ .meta{flex-direction:column;gap:2px;font-size:13px}.l-title{font-size:16px}.l-body{font-size:14px;line-height:1.7}
+ table.bud{font-size:12.5px}table.bud th,table.bud td{padding:5px 6px}
+ .sigs{gap:16px 14px}.sg{width:calc(50% - 8px)}.sg .im img{max-width:100%}
+ .stamp{top:auto;bottom:34px;right:12px;font-size:13px}
+ .paperwrap{overflow:visible}
+}
 @media (max-width:640px){.grid2{grid-template-columns:1fr}.items .it{grid-template-columns:1fr 90px 34px}}
 @media print{
  @page{size:A4;margin:0}
