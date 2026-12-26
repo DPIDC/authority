@@ -265,6 +265,7 @@ function vHome(){
   }
   return h;
 }
+function genNum(t,dt){return 'DPDC/'+(t==='budget'?'BUD':'NOT')+'/'+String(dt||today()).replace(/-/g,'')+'/'+Math.random().toString(36).slice(2,5).toUpperCase();}
 function vArchive(){
   const q=(S.q||'').toLowerCase(),f=S.rf||'all';
   const all=allDocs();
@@ -332,7 +333,7 @@ function cleanBlocks(list){
   return blocks;
 }
 function previewDoc(){const x=S.draft;const signers=x.signers.filter(e=>S.people.has(e)).map(e=>{const p=S.people.get(e);return{email:e,name:p.name,designation:p.designation||''};});
-  return{type:x.type,title:x.title||'(Title)',date:x.date||today(),number:'(assigned when saved)',status:'draft',sigs:{},signers,blocks:cleanBlocks(x.blocks)};}
+  return{type:x.type,title:x.title||'(Title)',date:x.date||today(),number:(x.number||''),status:'draft',sigs:{},signers,blocks:cleanBlocks(x.blocks)};}
 const bnDigits=v=>String(v==null?'':v).replace(/[০-৯]/g,c=>'০১২৩৪৫৬৭৮৯'.indexOf(c));
 const numClean=v=>bnDigits(v).replace(/[^\d.\-]/g,'');
 function tableOrBudget(rows){
@@ -436,13 +437,13 @@ function vForm(r){
   if(!canCreate())return '<div class="card state"><b>Only panel members can create documents.</b></div>';
   let ex=null;if(r.id){ex=allDocs().find(x=>x.id===r.id);if(!ex)return '<div class="card state"><b>Document not found.</b></div>';if(ex.status!=='draft')return '<div class="card state"><b>This document is already sent and locked.</b><a href="#doc-'+esc(r.id)+'">Open it</a></div>';}
   if(!S.draft){
-    if(ex)S.draft={type:ex.type,title:ex.title||'',date:ex.date||today(),blocks:JSON.parse(JSON.stringify(blocksOf(ex))),signers:[...(ex.signerEmails||[])]};
-    else S.draft={type:r.type,title:'',date:today(),blocks:r.type==='budget'?[newBlock('p'),newBlock('budget')]:[newBlock('p')],signers:[]};
+    if(ex)S.draft={type:ex.type,title:ex.title||'',date:ex.date||today(),number:ex.number||'',blocks:JSON.parse(JSON.stringify(blocksOf(ex))),signers:[...(ex.signerEmails||[])]};
+    else S.draft={type:r.type,title:'',date:today(),number:genNum(r.type,today()),blocks:r.type==='budget'?[newBlock('p'),newBlock('budget')]:[newBlock('p')],signers:[]};
   }
   const d=S.draft;const ppl=[...S.people].map(([e,p])=>({e,...p})).filter(p=>p.active).sort((a,b)=>String(a.name).localeCompare(String(b.name)));
   let h='<a href="#'+(ex?'doc-'+esc(r.id):'home')+'">← Back</a><div class="sec-head"><div><p class="eyebrow">'+(ex?'Edit draft':'New')+'</p><h2>'+(d.type==='budget'?'Budget':'Notice')+'</h2></div><button type="button" class="btn sm" id="prevBtn">'+(S.prevOn?'Hide preview':'Show preview')+'</button></div>';
   h+='<form class="card" id="view-form" data-live="0"><div class="field"><label for="f-title">Title / subject</label><input id="f-title" type="text" value="'+esc(d.title)+'" placeholder="'+(d.type==='budget'?'e.g. Budget for Annual Debate Festival':'e.g. Notice for general meeting')+'"></div>'+
-   '<div class="field" style="max-width:240px"><label for="f-date">Date</label><input id="f-date" type="date" value="'+esc(d.date)+'"></div>'+
+   '<div class="field" style="max-width:240px"><label for="f-date">Date</label><input id="f-date" type="date" value="'+esc(d.date)+'"></div><div class="field"><label for="f-num">Reference number (Ref)</label><input id="f-num" type="text" value="'+esc(d.number||'')+'" placeholder="e.g. DPDC/2026/012"><div class="hint">Made automatically. You can change it to your own number, or clear it to leave out the “Ref” line from the letter.</div></div>'+
    '<div class="field"><span class="lbl">Content</span><span class="hint">Build the document from blocks. Add as many as you need, in any order.</span></div>'+
    d.blocks.map((b,i)=>blockEd(b,i,d.blocks.length)).join('')+
    '<div class="addbar">'+['h','p','ul','table','budget','note','pb'].map(t=>'<button type="button" class="btn sm" data-add="'+t+'">+ '+BL[t]+'</button>').join('')+'<button type="button" class="btn sm" data-paste="1">+ Paste text / PDF</button></div>'+
@@ -480,7 +481,7 @@ function letter(d,opts){
   const stamp=d.status==='signed'?'<div class="stamp">SIGNED</div>':d.status==='rejected'?'<div class="stamp rej">CANCELLED</div>':d.status==='pending'?'<div class="stamp pend noprint">PENDING</div>':'<div class="stamp pend noprint">DRAFT</div>';
   return '<div class="paperwrap"><div class="letter" id="letter">'+stamp+
    '<div class="lh"><img src="'+LOGO+'" alt=""><div><div class="nm">Daffodil Polytechnic <span>Debate Club</span></div><div class="sl">Think • Speak • Inspire</div><div class="ad">Daffodil Polytechnic Institute, Dhaka</div></div></div>'+
-   '<div class="meta"><span>Ref: '+esc(d.number||'')+'</span><span>Date: '+esc(fmtDate(d.date))+'</span></div>'+
+   '<div class="meta">'+(d.number?'<span>Ref: '+esc(d.number)+'</span>':'<span></span>')+'<span>Date: '+esc(fmtDate(d.date))+'</span></div>'+
    '<div class="l-title">'+esc(d.title||'')+'</div><div class="l-content">'+blocksHTML(d)+'</div>'+
    (sg?'<div class="sigs">'+sg+'</div>':'')+
    '<div class="l-foot">'+(d.status==='signed'?'This document was digitally signed in DPDC Authority and is locked. ':'')+esc(CLUB)+'</div></div></div>';
@@ -635,7 +636,7 @@ function bindForm(r){
   const togglePrev=()=>{S.prevOn=!S.prevOn;render(true);};
   ['prevBtn','prevFloat','prevClose'].forEach(i=>{const e=document.getElementById(i);if(e)e.onclick=togglePrev;});
   f.addEventListener('input',e=>{const el=e.target,x=d();if(!x)return;schedPrev();
-    if(el.id==='f-title'){x.title=el.value;return;}if(el.id==='f-date'){x.date=el.value;return;}
+    if(el.id==='f-title'){x.title=el.value;return;}if(el.id==='f-date'){x.date=el.value;return;}if(el.id==='f-num'){x.number=el.value;return;}
     const bs=el.dataset.b;if(bs===undefined)return;const bi=+bs,b=x.blocks[bi],k=el.dataset.k;
     if(k==='text')b.text=el.value;else if(k==='list')b.items=el.value.split('\n');
     else if(k==='th')b.cols[+el.dataset.c]=el.value;
@@ -685,11 +686,11 @@ function bindForm(r){
     if(!blocks.length){toast('Add some content first.',true);return;}
     if(x.type==='budget'&&!blocks.some(b=>b.t==='budget')){toast('A budget needs a budget table. Add one with “+ Budget table”.',true);return;}
     const signers=x.signers.filter(e2=>S.people.has(e2)).map(e2=>{const p=S.people.get(e2);return{email:e2,name:p.name,designation:p.designation||''};});
-    const body={type:x.type,title:x.title.trim(),date:x.date||today(),blocks,body:'',items:[],signers,signerEmails:signers.map(s=>s.email),updatedAt:T.ts()};
+    const body={type:x.type,title:x.title.trim(),date:x.date||today(),blocks,body:'',items:[],number:(x.number||'').trim(),signers,signerEmails:signers.map(s=>s.email),updatedAt:T.ts()};
     try{
       if(r.id){await updateDoc(doc(db,'docs',r.id),{...body,sigs:{},status:'draft'});S.draft=null;toast('Draft saved');location.hash='doc-'+r.id;}
-      else{const id='d'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);const num2='DPDC/'+(x.type==='budget'?'BUD':'NOT')+'/'+(body.date||today()).replace(/-/g,'')+'/'+Math.random().toString(36).slice(2,5).toUpperCase();
-        await setDoc(doc(db,'docs',id),{...body,number:num2,status:'draft',sigs:{},createdBy:S.email,createdByName:(S.me&&S.me.name)||S.user.displayName||'',createdAt:T.ts()});S.draft=null;toast('Draft saved');location.hash='doc-'+id;}
+      else{const id='d'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+        await setDoc(doc(db,'docs',id),{...body,status:'draft',sigs:{},createdBy:S.email,createdByName:(S.me&&S.me.name)||S.user.displayName||'',createdAt:T.ts()});S.draft=null;toast('Draft saved');location.hash='doc-'+id;}
     }catch(err){toast(errMsg(err),true);}};
 }
 
