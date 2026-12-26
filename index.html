@@ -58,7 +58,7 @@ canvas#pad{width:100%;height:200px;border:2px dashed #a9b3d6;border-radius:12px;
 
 /* ---- Letter ---- */
 .paperwrap{overflow-x:auto;padding-bottom:6px}
-.letter{background:#fff;width:794px;min-height:1000px;margin:0 auto 14px;padding:40px 54px 36px;box-shadow:0 2px 14px rgba(20,35,90,.18);font-family:'Noto Serif','Noto Sans Bengali',Georgia,serif;color:#111;position:relative;display:flex;flex-direction:column}
+.letter{background:#fff;width:794px;min-height:1000px;margin:0 auto 14px;padding:40px 54px 36px;box-shadow:0 2px 14px rgba(20,35,90,.18);font-family:'Noto Serif','Noto Sans Bengali',Georgia,serif;color:#111;position:relative;display:block}
 .lh{display:flex;align-items:center;gap:18px;border-bottom:3px double #14235a;padding-bottom:12px}
 .lh img{width:96px;height:96px;object-fit:contain}
 .lh .nm{font:800 25px/1.15 Inter,'Noto Sans Bengali',sans-serif;color:#14235a;letter-spacing:.2px}
@@ -76,13 +76,38 @@ table.bud tr.tot td{font-weight:700;background:#f5f6fb}
 .sg .im img{max-height:60px;max-width:180px}.sg .im i{color:#a11626;font:italic 12px Inter,sans-serif;padding-bottom:6px}
 .sg b{display:block;margin-top:4px;font-size:13px}.sg small{display:block;color:#333}.sg .when{font:11px Inter,sans-serif;color:#555}
 .l-foot{margin-top:26px;border-top:1px solid #aab;padding-top:6px;text-align:center;font:10.5px Inter,sans-serif;color:#556}
-.stamp{position:absolute;top:300px;right:60px;transform:rotate(12deg);border:3px solid #0b6b3c;color:#0b6b3c;font:800 18px Inter,sans-serif;padding:4px 14px;border-radius:8px;opacity:.7}
+.stamp{position:absolute;top:28px;right:30px;transform:rotate(12deg);border:3px solid #0b6b3c;color:#0b6b3c;font:800 18px Inter,sans-serif;padding:4px 14px;border-radius:8px;opacity:.7}
 .stamp.pend{border-color:#b7791f;color:#b7791f}.stamp.rej{border-color:#a11626;color:#a11626}
 
 .tabs2{display:flex;gap:8px;margin-bottom:12px}.tabs2 .btn[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
 .checker{background:conic-gradient(#e9ecf5 25%,#fff 0 50%,#e9ecf5 0 75%,#fff 0) 0 0/16px 16px}
 canvas#srcc{width:100%;border-radius:12px;border:1px solid var(--line);touch-action:none;display:none;background:#eee}
 input[type=range]{width:100%}
+
+.l-content{min-height:120px}
+.l-h{font:700 15.5px/1.35 Inter,'Noto Sans Bengali',sans-serif;color:#14235a;margin:16px 0 6px}
+.l-p{white-space:pre-wrap;margin:0 0 9px;font-size:14.5px;line-height:1.75}
+.l-ul{margin:0 0 10px;padding-left:24px;font-size:14.5px;line-height:1.7}
+.l-note{border:1px solid #9aa3c4;border-left:4px solid #14235a;background:#f6f7fc;padding:8px 12px;margin:8px 0 12px;font-size:13.5px;line-height:1.6;white-space:pre-wrap}
+table.bud tr.sec td{background:#e6eaf7;font-weight:700}
+table.bud tr.sub td{background:#f5f6fb;font-style:italic}
+table.bud tr.tot td{background:#dfe5f8;font-size:15px}
+.pbmark{border-top:2px dashed #b9c0da;color:#8b94b5;font:11px Inter,sans-serif;text-align:center;margin:12px 0}
+.blk{border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:10px;background:#fbfcff}
+.btools{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px}
+.btools b{font-size:12.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--navy)}
+.btools span{display:flex;gap:4px}.btools button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 9px;font-size:14px;cursor:pointer}
+.btools button[disabled]{opacity:.35}
+.addbar{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px}.addbar .btn{padding:7px 10px;font-size:13px}
+.bsec{border:1px dashed #b3bcdc;border-radius:12px;padding:8px;margin-bottom:10px;background:#fff}
+.bsh{display:flex;gap:6px;margin-bottom:8px}
+.brow{border:1px solid var(--line);border-radius:10px;padding:8px;margin-bottom:8px;background:#fbfcff;display:grid;gap:6px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:6px}
+.bres{display:flex;justify-content:space-between;align-items:center;font-size:13.5px}
+.bres button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:3px 10px;cursor:pointer}
+.gt{font-size:15px;text-align:right;margin-top:6px}
+.tedit{overflow-x:auto}.tedit table{border-collapse:collapse}.tedit td,.tedit th{padding:3px}.tedit input{min-width:110px}
+.mini{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 10px;font:600 12.5px Inter,sans-serif;cursor:pointer;margin:6px 6px 0 0}
 @media screen and (max-width:520px){header.top small{display:none}header.top .in{gap:8px;padding:10px 12px}header.top b{font-size:15px}header.top .lnk{padding:7px 9px;font-size:12px}}
 @media screen and (max-width:700px){
  .letter{width:100%;min-height:0;padding:20px 16px 18px;margin:0 0 14px}
@@ -95,10 +120,13 @@ input[type=range]{width:100%}
 }
 @media (max-width:640px){.grid2{grid-template-columns:1fr}.items .it{grid-template-columns:1fr 90px 34px}}
 @media print{
- @page{size:A4;margin:0}
+ @page{size:A4;margin:14mm 0 12mm}
  body{background:#fff}header.top,nav.tabs,.noprint,.toast,.modal{display:none!important}
  .wrap{padding:0;max-width:none}.wrap>*:not(.paperwrap){display:none!important}.paperwrap{overflow:visible;padding:0}
- .letter{box-shadow:none;margin:0;width:210mm;min-height:296mm;padding:14mm 16mm 12mm;break-inside:avoid}
+ .letter{box-shadow:none;margin:0;width:210mm;min-height:0;padding:0 16mm}
+ .sigs,.l-note,table.bud tr,.l-h{break-inside:avoid;page-break-inside:avoid}.l-h{break-after:avoid;page-break-after:avoid}
+ .pbmark{display:none}.pb{break-after:page;page-break-after:always;height:0}
+ table.bud thead{display:table-header-group}
  body *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 </style></head><body>
@@ -265,35 +293,101 @@ function vPerson(id){
   '<label class="chk"><input type="checkbox" id="p-act"'+(d.active?' checked':'')+'><span><b>Access on</b><br><span class="hint">Switch off to stop this person from signing in to documents.</span></span></label>'+
   '<div class="bar"><a class="btn" href="#people">Cancel</a><button class="btn primary" type="submit">Save</button></div></form>';
 }
+function newBlock(t){
+  if(t==='h')return{t:'h',text:''};
+  if(t==='p')return{t:'p',text:''};
+  if(t==='ul')return{t:'ul',ord:false,items:['']};
+  if(t==='note')return{t:'note',text:''};
+  if(t==='table')return{t:'table',cols:['Column 1','Column 2'],rows:[{c:['','']}]};
+  if(t==='budget')return{t:'budget',extra:[],sections:[{name:'',rows:[{item:'',qty:'',rate:'',amt:'',x:[]}]}]};
+  return{t:'pb'};
+}
+function legacyBlocks(d){
+  const o=[];if(d.body)o.push({t:'p',text:d.body});
+  if(d.type==='budget'&&(d.items||[]).length)o.push({t:'budget',extra:[],sections:[{name:'',rows:d.items.map(i=>({item:i.item,qty:'',rate:'',amt:String(i.amount),x:[]}))}]});
+  return o;
+}
+function blocksOf(d){return Array.isArray(d.blocks)?d.blocks:legacyBlocks(d);}
+const amtOf=r=>{const q=parseFloat(r.qty),p=parseFloat(r.rate);if(!isNaN(q)&&!isNaN(p))return Math.round(q*p*100)/100;const a=parseFloat(r.amt);return isNaN(a)?0:a;};
+function calcB(b){let grand=0;const secs=(b.sections||[]).map(s=>{let sub=0;const amts=(s.rows||[]).map(r=>{const a=amtOf(r);sub+=a;return a;});sub=Math.round(sub*100)/100;grand+=sub;return{amts,sub};});return{secs,grand:Math.round(grand*100)/100};}
+const num=n=>Number(n||0).toLocaleString('en-US',{maximumFractionDigits:2});
+function syncExtra(b){const n=(b.extra||[]).length;b.sections.forEach(s=>s.rows.forEach(r=>{r.x=r.x||[];while(r.x.length<n)r.x.push('');r.x.length=n;}));}
+const BL={h:'Heading',p:'Paragraph',ul:'List',note:'Note',table:'Table',budget:'Budget table',pb:'Page break'};
+function blockEd(b,i,n){
+  const bi='data-b="'+i+'"';
+  let h='<div class="blk"><div class="btools"><b>'+BL[b.t]+'</b><span><button type="button" data-mv="'+i+'" data-dir="-1"'+(i===0?' disabled':'')+' aria-label="Move up">↑</button><button type="button" data-mv="'+i+'" data-dir="1"'+(i===n-1?' disabled':'')+' aria-label="Move down">↓</button><button type="button" data-delb="'+i+'" aria-label="Remove">✕</button></span></div>';
+  if(b.t==='h')h+='<input type="text" '+bi+' data-k="text" value="'+esc(b.text)+'" placeholder="Heading">';
+  else if(b.t==='p')h+='<textarea '+bi+' data-k="text" placeholder="Write the paragraph. Bengali or English both work.">'+esc(b.text)+'</textarea>';
+  else if(b.t==='note')h+='<textarea '+bi+' data-k="text" style="min-height:80px" placeholder="Note / remark (shown in a boxed note)">'+esc(b.text)+'</textarea>';
+  else if(b.t==='ul')h+='<textarea '+bi+' data-k="list" style="min-height:100px" placeholder="One item per line">'+esc((b.items||[]).join('\n'))+'</textarea><label class="chk" style="border:0;padding:6px 0 0"><input type="checkbox" '+bi+' data-k="ord"'+(b.ord?' checked':'')+'><span>Numbered list (1, 2, 3…)</span></label>';
+  else if(b.t==='table'){
+    h+='<div class="tedit"><table><thead><tr>'+b.cols.map((c,ci)=>'<th><input type="text" '+bi+' data-k="th" data-c="'+ci+'" value="'+esc(c)+'" placeholder="Heading">'+(b.cols.length>1?'<button type="button" class="mini" data-delcol="'+i+','+ci+'">remove column</button>':'')+'</th>').join('')+'<th></th></tr></thead><tbody>'+
+      b.rows.map((r,ri)=>'<tr>'+b.cols.map((c,ci)=>'<td><input type="text" '+bi+' data-k="td" data-r="'+ri+'" data-c="'+ci+'" value="'+esc(r.c[ci]||'')+'"></td>').join('')+'<td><button type="button" class="mini" data-deltr="'+i+','+ri+'">×</button></td></tr>').join('')+'</tbody></table></div><button type="button" class="mini" data-addtr="'+i+'">+ Row</button><button type="button" class="mini" data-addcol="'+i+'">+ Column</button>';
+  }
+  else if(b.t==='budget'){
+    const cb=calcB(b);
+    h+='<div class="field"><label>Extra columns <span class="hint">(optional, separate with commas, e.g. Remarks, Source)</span></label><input type="text" '+bi+' data-k="xcols" value="'+esc((b.extra||[]).join(', '))+'" placeholder="Remarks"></div>';
+    h+=b.sections.map((s,si)=>'<div class="bsec"><div class="bsh"><input type="text" '+bi+' data-s="'+si+'" data-k="sname" value="'+esc(s.name)+'" placeholder="Section name (optional), e.g. Decoration"><button type="button" class="mini" style="margin:0" data-delsec="'+i+','+si+'">Remove</button></div>'+
+      s.rows.map((r,ri)=>'<div class="brow"><input type="text" '+bi+' data-s="'+si+'" data-r="'+ri+'" data-k="item" value="'+esc(r.item)+'" placeholder="Item">'+
+        '<div class="g3"><input type="text" inputmode="decimal" '+bi+' data-s="'+si+'" data-r="'+ri+'" data-k="qty" value="'+esc(r.qty)+'" placeholder="Qty"><input type="text" inputmode="decimal" '+bi+' data-s="'+si+'" data-r="'+ri+'" data-k="rate" value="'+esc(r.rate)+'" placeholder="Rate"><input type="text" inputmode="decimal" '+bi+' data-s="'+si+'" data-r="'+ri+'" data-k="amt" value="'+esc(r.amt)+'" placeholder="Amount (if no qty × rate)"></div>'+
+        (b.extra||[]).map((nm,ci)=>'<input type="text" '+bi+' data-s="'+si+'" data-r="'+ri+'" data-k="x" data-c="'+ci+'" value="'+esc((r.x||[])[ci]||'')+'" placeholder="'+esc(nm)+'">').join('')+
+        '<div class="bres"><span>Amount: <b id="amt-'+i+'-'+si+'-'+ri+'">'+money(cb.secs[si].amts[ri])+'</b></span><button type="button" data-delrow="'+i+','+si+','+ri+'">× remove</button></div></div>').join('')+
+      '<button type="button" class="mini" data-addrow="'+i+','+si+'">+ Add item</button><div class="gt" style="font-size:14px">Subtotal: <b id="sub-'+i+'-'+si+'">'+money(cb.secs[si].sub)+'</b></div></div>').join('');
+    h+='<button type="button" class="mini" data-addsec="'+i+'">+ Add section</button><div class="gt">Grand total: <b id="grand-'+i+'">'+money(cb.grand)+'</b></div><p class="hint" style="margin:6px 0 0">Amount = Qty × Rate. If there is no qty or rate, type the amount directly.</p>';
+  }
+  else h+='<div class="hint">Everything after this starts on a new page.</div>';
+  return h+'</div>';
+}
 function vForm(r){
   if(!canCreate())return '<div class="card state"><b>Only panel members can create documents.</b></div>';
   let ex=null;if(r.id){ex=allDocs().find(x=>x.id===r.id);if(!ex)return '<div class="card state"><b>Document not found.</b></div>';if(ex.status!=='draft')return '<div class="card state"><b>This document is already sent and locked.</b><a href="#doc-'+esc(r.id)+'">Open it</a></div>';}
-  if(!S.draft)S.draft=ex?{type:ex.type,title:ex.title||'',date:ex.date||today(),body:ex.body||'',items:(ex.items||[]).map(x=>({...x})),signers:[...(ex.signerEmails||[])]}:{type:r.type,title:'',date:today(),body:'',items:[{item:'',amount:''}],signers:[]};
+  if(!S.draft){
+    if(ex)S.draft={type:ex.type,title:ex.title||'',date:ex.date||today(),blocks:JSON.parse(JSON.stringify(blocksOf(ex))),signers:[...(ex.signerEmails||[])]};
+    else S.draft={type:r.type,title:'',date:today(),blocks:r.type==='budget'?[newBlock('p'),newBlock('budget')]:[newBlock('p')],signers:[]};
+  }
   const d=S.draft;const ppl=[...S.people].map(([e,p])=>({e,...p})).filter(p=>p.active).sort((a,b)=>String(a.name).localeCompare(String(b.name)));
   let h='<a href="#'+(ex?'doc-'+esc(r.id):'home')+'">← Back</a><div class="sec-head"><div><p class="eyebrow">'+(ex?'Edit draft':'New')+'</p><h2>'+(d.type==='budget'?'Budget':'Notice')+'</h2></div></div>';
   h+='<form class="card" id="view-form" data-live="0"><div class="field"><label for="f-title">Title / subject</label><input id="f-title" type="text" value="'+esc(d.title)+'" placeholder="'+(d.type==='budget'?'e.g. Budget for Annual Debate Festival':'e.g. Notice for general meeting')+'"></div>'+
    '<div class="field" style="max-width:240px"><label for="f-date">Date</label><input id="f-date" type="date" value="'+esc(d.date)+'"></div>'+
-   '<div class="field"><label for="f-body">'+(d.type==='budget'?'Introduction (optional)':'Notice text')+'</label><textarea id="f-body" placeholder="Write here. Bengali or English both work.">'+esc(d.body)+'</textarea></div>';
-  if(d.type==='budget')h+='<div class="field"><span class="lbl">Budget items (৳)</span><div class="items" id="items">'+d.items.map((x,i)=>'<div class="it"><input type="text" data-i="'+i+'" data-k="item" value="'+esc(x.item)+'" placeholder="Item"><input type="number" inputmode="decimal" min="0" step="any" data-i="'+i+'" data-k="amount" value="'+esc(x.amount)+'" placeholder="Amount"><button type="button" data-rm="'+i+'" aria-label="Remove">×</button></div>').join('')+'</div><button type="button" class="btn sm" id="addItem">+ Add item</button> <b id="tot" style="margin-left:10px">Total: '+money(d.items.reduce((s,x)=>s+(+x.amount||0),0))+'</b></div>';
-  h+='<div class="field"><span class="lbl">Who must sign?</span>'+(ppl.length?'<div>'+ppl.map(p=>'<label class="chk"><input type="checkbox" name="sg" value="'+esc(p.e)+'"'+(d.signers.includes(p.e)?' checked':'')+'><span><b>'+esc(p.name)+'</b><br><span class="hint">'+esc(p.designation||KIND[p.kind])+'</span></span></label>').join('')+'</div>':'<span class="hint">No people yet.</span>')+'<span class="hint">Signature blocks appear in the order you tick them.</span></div>';
-  h+='<div class="bar"><a class="btn" href="#'+(ex?'doc-'+esc(r.id):'home')+'">Cancel</a><button class="btn primary" type="submit">Save draft</button></div></form>';
+   '<div class="field"><span class="lbl">Content</span><span class="hint">Build the document from blocks. Add as many as you need, in any order.</span></div>'+
+   d.blocks.map((b,i)=>blockEd(b,i,d.blocks.length)).join('')+
+   '<div class="addbar">'+['h','p','ul','table','budget','note','pb'].map(t=>'<button type="button" class="btn sm" data-add="'+t+'">+ '+BL[t]+'</button>').join('')+'</div>'+
+   '<div class="field"><span class="lbl">Who must sign?</span>'+(ppl.length?'<div>'+ppl.map(p=>'<label class="chk"><input type="checkbox" name="sg" value="'+esc(p.e)+'"'+(d.signers.includes(p.e)?' checked':'')+'><span><b>'+esc(p.name)+'</b><br><span class="hint">'+esc(p.designation||KIND[p.kind])+'</span></span></label>').join('')+'</div>':'<span class="hint">No people yet.</span>')+'<span class="hint">Signature blocks appear in the order you tick them.</span></div>'+
+   '<div class="bar"><a class="btn" href="#'+(ex?'doc-'+esc(r.id):'home')+'">Cancel</a><button class="btn primary" type="submit">Save draft</button></div></form>';
   return h;
+}
+function blocksHTML(d){
+  let sl=0;
+  return blocksOf(d).map(b=>{
+    if(b.t==='h')return '<div class="l-h">'+esc(b.text)+'</div>';
+    if(b.t==='p')return '<div class="l-p">'+esc(b.text)+'</div>';
+    if(b.t==='note')return '<div class="l-note"><b>Note:</b> '+esc(b.text)+'</div>';
+    if(b.t==='ul'){const tag=b.ord?'ol':'ul';return '<'+tag+' class="l-ul">'+(b.items||[]).map(x=>'<li>'+esc(x)+'</li>').join('')+'</'+tag+'>';}
+    if(b.t==='pb')return '<div class="pb"></div><div class="pbmark noprint">— new page —</div>';
+    if(b.t==='table')return '<table class="bud"><thead><tr>'+b.cols.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr></thead><tbody>'+(b.rows||[]).map(r=>'<tr>'+b.cols.map((c,ci)=>'<td>'+esc((r.c||[])[ci]||'')+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+    if(b.t==='budget'){
+      const ex=b.extra||[],cb=calcB(b),span=5+ex.length,multi=(b.sections||[]).length>1||(b.sections||[]).some(s=>s.name);
+      let h='<table class="bud"><thead><tr><th style="width:38px">Sl</th><th>Item</th><th class="r" style="width:54px">Qty</th><th class="r" style="width:80px">Rate</th><th class="r" style="width:100px">Amount (৳)</th>'+ex.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>';
+      (b.sections||[]).forEach((s,si)=>{
+        if(s.name)h+='<tr class="sec"><td colspan="'+span+'">'+esc(s.name)+'</td></tr>';
+        (s.rows||[]).forEach((r,ri)=>{sl++;h+='<tr><td>'+sl+'</td><td>'+esc(r.item)+'</td><td class="r">'+esc(r.qty||'')+'</td><td class="r">'+esc(r.rate||'')+'</td><td class="r">'+num(cb.secs[si].amts[ri])+'</td>'+ex.map((x,ci)=>'<td>'+esc((r.x||[])[ci]||'')+'</td>').join('')+'</tr>';});
+        if(multi&&(b.sections.length>1))h+='<tr class="sub"><td colspan="4" style="text-align:right">Subtotal'+(s.name?' – '+esc(s.name):'')+'</td><td class="r">'+num(cb.secs[si].sub)+'</td>'+ex.map(()=>'<td></td>').join('')+'</tr>';
+      });
+      h+='<tr class="tot"><td colspan="4" style="text-align:right">'+(b.sections.length>1?'Grand Total':'Total')+'</td><td class="r">'+num(cb.grand)+'</td>'+ex.map(()=>'<td></td>').join('')+'</tr></tbody></table>';
+      return h;
+    }
+    return '';
+  }).join('');
 }
 function letter(d,opts){
   opts=opts||{};
   const sg=(d.signers||[]).map(s=>{const x=d.sigs&&d.sigs[s.email];
     return '<div class="sg"><div class="im">'+(x?'<img alt="" src="'+x.img+'">':'<i>'+(d.status==='rejected'?'':'Awaiting signature')+'</i>')+'</div><b>'+esc(x?x.name:s.name)+'</b><small>'+esc(x?x.designation:s.designation)+'</small>'+(x?'<div class="when">Signed '+esc(fmtTime(x.at))+'</div>':'')+'</div>';}).join('');
-  let body='';
-  if(d.body)body+='<div class="l-body" style="flex:none;margin-bottom:8px">'+esc(d.body)+'</div>';
-  if(d.type==='budget'){const its=d.items||[];const tot=its.reduce((s,x)=>s+(+x.amount||0),0);
-    body+='<table class="bud"><thead><tr><th style="width:44px">#</th><th>Item</th><th class="r" style="width:140px">Amount (৳)</th></tr></thead><tbody>'+its.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(x.item)+'</td><td class="r">'+Number(+x.amount||0).toLocaleString('en-US',{maximumFractionDigits:2})+'</td></tr>').join('')+'<tr class="tot"><td colspan="2">Total</td><td class="r">'+Number(tot).toLocaleString('en-US',{maximumFractionDigits:2})+'</td></tr></tbody></table><div style="flex:1"></div>';}
-  else body='<div class="l-body">'+esc(d.body)+'</div>';
-  if(d.type==='budget'&&d.body)body=body; 
   const stamp=d.status==='signed'?'<div class="stamp">SIGNED</div>':d.status==='rejected'?'<div class="stamp rej">CANCELLED</div>':d.status==='pending'?'<div class="stamp pend noprint">PENDING</div>':'<div class="stamp pend noprint">DRAFT</div>';
   return '<div class="paperwrap"><div class="letter" id="letter">'+stamp+
    '<div class="lh"><img src="'+LOGO+'" alt=""><div><div class="nm">Daffodil Polytechnic <span>Debate Club</span></div><div class="sl">Think • Speak • Inspire</div><div class="ad">Daffodil Polytechnic Institute, Dhaka</div></div></div>'+
    '<div class="meta"><span>Ref: '+esc(d.number||'')+'</span><span>Date: '+esc(fmtDate(d.date))+'</span></div>'+
-   '<div class="l-title">'+esc(d.title||'')+'</div>'+body+
+   '<div class="l-title">'+esc(d.title||'')+'</div><div class="l-content">'+blocksHTML(d)+'</div>'+
    (sg?'<div class="sigs">'+sg+'</div>':'')+
    '<div class="l-foot">'+(d.status==='signed'?'This document was digitally signed in DPDC Authority and is locked. ':'')+esc(CLUB)+'</div></div></div>';
 }
@@ -429,24 +523,59 @@ function bindPerson(id){
 }
 function bindForm(r){
   const f=$('#view-form');if(!f)return;const d=()=>S.draft;
-  const read=()=>{const x=d();if(!x)return;x.title=$('#f-title').value;x.date=$('#f-date').value;x.body=$('#f-body').value;
-    document.querySelectorAll('#items input').forEach(i=>{x.items[+i.dataset.i][i.dataset.k]=i.value;});
-    const order=x.signers.filter(e=>document.querySelector('input[name=sg][value="'+CSS.escape(e)+'"]:checked'));
-    document.querySelectorAll('input[name=sg]:checked').forEach(c=>{if(!order.includes(c.value))order.push(c.value);});x.signers=order;
-    const t=$('#tot');if(t)t.textContent='Total: '+money(x.items.reduce((s,i)=>s+(+i.amount||0),0));};
-  f.addEventListener('input',read);f.addEventListener('change',read);
-  const ai=$('#addItem');if(ai)ai.onclick=()=>{read();d().items.push({item:'',amount:''});render(true);};
-  document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{read();d().items.splice(+b.dataset.rm,1);if(!d().items.length)d().items.push({item:'',amount:''});render(true);});
-  f.onsubmit=async e=>{e.preventDefault();read();const x=d();
+  const readSigners=()=>{const x=d();if(!x)return;const order=x.signers.filter(e=>document.querySelector('input[name=sg][value="'+CSS.escape(e)+'"]:checked'));
+    document.querySelectorAll('input[name=sg]:checked').forEach(c=>{if(!order.includes(c.value))order.push(c.value);});x.signers=order;};
+  const paintB=bi=>{const b=d().blocks[bi];const cb=calcB(b);
+    b.sections.forEach((s,si)=>{s.rows.forEach((rw,ri)=>{const e=document.getElementById('amt-'+bi+'-'+si+'-'+ri);if(e)e.textContent=money(cb.secs[si].amts[ri]);});const e=document.getElementById('sub-'+bi+'-'+si);if(e)e.textContent=money(cb.secs[si].sub);});
+    const g=document.getElementById('grand-'+bi);if(g)g.textContent=money(cb.grand);};
+  f.addEventListener('input',e=>{const el=e.target,x=d();if(!x)return;
+    if(el.id==='f-title'){x.title=el.value;return;}if(el.id==='f-date'){x.date=el.value;return;}
+    const bs=el.dataset.b;if(bs===undefined)return;const bi=+bs,b=x.blocks[bi],k=el.dataset.k;
+    if(k==='text')b.text=el.value;else if(k==='list')b.items=el.value.split('\n');
+    else if(k==='th')b.cols[+el.dataset.c]=el.value;
+    else if(k==='td')b.rows[+el.dataset.r].c[+el.dataset.c]=el.value;
+    else if(k==='sname')b.sections[+el.dataset.s].name=el.value;
+    else if(k==='item'||k==='qty'||k==='rate'||k==='amt'){b.sections[+el.dataset.s].rows[+el.dataset.r][k]=el.value;paintB(bi);}
+    else if(k==='x'){const rw=b.sections[+el.dataset.s].rows[+el.dataset.r];rw.x=rw.x||[];rw.x[+el.dataset.c]=el.value;}
+  });
+  f.addEventListener('change',e=>{const el=e.target,x=d();if(!x)return;
+    if(el.name==='sg'){readSigners();return;}
+    const bs=el.dataset.b;if(bs===undefined)return;const b=x.blocks[+bs];
+    if(el.dataset.k==='ord'){b.ord=el.checked;return;}
+    if(el.dataset.k==='xcols'){b.extra=el.value.split(',').map(t=>t.trim()).filter(Boolean);syncExtra(b);render(true);}
+  });
+  f.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||t.type==='submit')return;const x=d();
+    const pair=v=>String(v).split(',').map(Number);
+    if(t.dataset.add){x.blocks.push(newBlock(t.dataset.add));render(true);setTimeout(()=>window.scrollTo(0,document.body.scrollHeight*0.6),0);return;}
+    if(t.dataset.mv!==undefined){const i=+t.dataset.mv,j=i+(+t.dataset.dir);if(j<0||j>=x.blocks.length)return;[x.blocks[i],x.blocks[j]]=[x.blocks[j],x.blocks[i]];render(true);return;}
+    if(t.dataset.delb!==undefined){x.blocks.splice(+t.dataset.delb,1);render(true);return;}
+    if(t.dataset.addtr!==undefined){const b=x.blocks[+t.dataset.addtr];b.rows.push({c:b.cols.map(()=>'')});render(true);return;}
+    if(t.dataset.addcol!==undefined){const b=x.blocks[+t.dataset.addcol];b.cols.push('Column '+(b.cols.length+1));b.rows.forEach(r=>r.c.push(''));render(true);return;}
+    if(t.dataset.deltr){const [bi,ri]=pair(t.dataset.deltr);const b=x.blocks[bi];b.rows.splice(ri,1);if(!b.rows.length)b.rows.push({c:b.cols.map(()=>'')});render(true);return;}
+    if(t.dataset.delcol){const [bi,ci]=pair(t.dataset.delcol);const b=x.blocks[bi];b.cols.splice(ci,1);b.rows.forEach(r=>r.c.splice(ci,1));render(true);return;}
+    if(t.dataset.addsec!==undefined){const b=x.blocks[+t.dataset.addsec];b.sections.push({name:'',rows:[{item:'',qty:'',rate:'',amt:'',x:(b.extra||[]).map(()=> '')}]});render(true);return;}
+    if(t.dataset.delsec){const [bi,si]=pair(t.dataset.delsec);const b=x.blocks[bi];b.sections.splice(si,1);if(!b.sections.length)b.sections.push({name:'',rows:[{item:'',qty:'',rate:'',amt:'',x:(b.extra||[]).map(()=> '')}]});render(true);return;}
+    if(t.dataset.addrow){const [bi,si]=pair(t.dataset.addrow);const b=x.blocks[bi];b.sections[si].rows.push({item:'',qty:'',rate:'',amt:'',x:(b.extra||[]).map(()=> '')});render(true);return;}
+    if(t.dataset.delrow){const [bi,si,ri]=pair(t.dataset.delrow);const s2=x.blocks[bi].sections[si];s2.rows.splice(ri,1);if(!s2.rows.length)s2.rows.push({item:'',qty:'',rate:'',amt:'',x:(x.blocks[bi].extra||[]).map(()=> '')});render(true);return;}
+  });
+  f.onsubmit=async e=>{e.preventDefault();readSigners();const x=d();
     if(!x.title.trim()){toast('Enter a title.',true);return;}
-    if(x.type==='budget'){const ok=x.items.filter(i=>i.item.trim()||i.amount!=='');if(!ok.length){toast('Add at least one budget item.',true);return;}if(ok.some(i=>!i.item.trim()||!(+i.amount>=0)||i.amount==='')){toast('Every item needs a name and an amount.',true);return;}x.items=ok;}
-    else if(!x.body.trim()){toast('Write the notice text.',true);return;}
-    const signers=x.signers.filter(e=>S.people.has(e)).map(e=>{const p=S.people.get(e);return{email:e,name:p.name,designation:p.designation||''};});
-    const body={type:x.type,title:x.title.trim(),date:x.date||today(),body:x.body.trim(),items:x.type==='budget'?x.items.map(i=>({item:i.item.trim(),amount:+i.amount})):[],signers,signerEmails:signers.map(s=>s.email),updatedAt:T.ts()};
+    const blocks=[];
+    for(const b0 of x.blocks){const b=JSON.parse(JSON.stringify(b0));
+      if(b.t==='h'||b.t==='p'||b.t==='note'){b.text=(b.text||'').replace(/\s+$/,'');if(!b.text.trim())continue;}
+      else if(b.t==='ul'){b.items=(b.items||[]).map(i=>i.trim()).filter(Boolean);if(!b.items.length)continue;}
+      else if(b.t==='table'){b.rows=(b.rows||[]).filter(r=>r.c.some(c=>String(c).trim()));if(!b.rows.length)continue;b.cols=b.cols.map((c,i)=>c.trim()||('Column '+(i+1)));}
+      else if(b.t==='budget'){syncExtra(b);b.sections=b.sections.map(s=>({name:(s.name||'').trim(),rows:s.rows.filter(r=>String(r.item).trim()).map(r=>({item:r.item.trim(),qty:String(r.qty).trim(),rate:String(r.rate).trim(),amt:String(r.amt).trim(),x:(r.x||[]).map(v=>String(v).trim())}))})).filter(s=>s.rows.length);
+        if(!b.sections.length)continue;}
+      blocks.push(b);}
+    if(!blocks.length){toast('Add some content first.',true);return;}
+    if(x.type==='budget'&&!blocks.some(b=>b.t==='budget')){toast('A budget needs a budget table. Add one with “+ Budget table”.',true);return;}
+    const signers=x.signers.filter(e2=>S.people.has(e2)).map(e2=>{const p=S.people.get(e2);return{email:e2,name:p.name,designation:p.designation||''};});
+    const body={type:x.type,title:x.title.trim(),date:x.date||today(),blocks,body:'',items:[],signers,signerEmails:signers.map(s=>s.email),updatedAt:T.ts()};
     try{
       if(r.id){await updateDoc(doc(db,'docs',r.id),{...body,sigs:{},status:'draft'});S.draft=null;toast('Draft saved');location.hash='doc-'+r.id;}
-      else{const id='d'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);const num='DPDC/'+(x.type==='budget'?'BUD':'NOT')+'/'+(body.date||today()).replace(/-/g,'')+'/'+Math.random().toString(36).slice(2,5).toUpperCase();
-        await setDoc(doc(db,'docs',id),{...body,number:num,status:'draft',sigs:{},createdBy:S.email,createdByName:(S.me&&S.me.name)||S.user.displayName||'',createdAt:T.ts()});S.draft=null;toast('Draft saved');location.hash='doc-'+id;}
+      else{const id='d'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);const num2='DPDC/'+(x.type==='budget'?'BUD':'NOT')+'/'+(body.date||today()).replace(/-/g,'')+'/'+Math.random().toString(36).slice(2,5).toUpperCase();
+        await setDoc(doc(db,'docs',id),{...body,number:num2,status:'draft',sigs:{},createdBy:S.email,createdByName:(S.me&&S.me.name)||S.user.displayName||'',createdAt:T.ts()});S.draft=null;toast('Draft saved');location.hash='doc-'+id;}
     }catch(err){toast(errMsg(err),true);}};
 }
 function bindDoc(id){
@@ -469,7 +598,7 @@ function bindDoc(id){
   const dy=$('#delYes');if(dy)dy.onclick=async()=>{try{await deleteDoc(doc(db,'docs',id));S.confirmDel=false;toast('Draft deleted');location.hash='home';}catch(e){toast(errMsg(e),true);}};
   const pr=$('#print');if(pr)pr.onclick=()=>window.print();
   const cp=$('#copy');if(cp)cp.onclick=async()=>{const nid='d'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-    try{await setDoc(doc(db,'docs',nid),{type:d.type,title:d.title,date:today(),body:d.body||'',items:d.items||[],signers:d.signers||[],signerEmails:d.signerEmails||[],number:'DPDC/'+(d.type==='budget'?'BUD':'NOT')+'/'+today().replace(/-/g,'')+'/'+Math.random().toString(36).slice(2,5).toUpperCase(),status:'draft',sigs:{},createdBy:S.email,createdByName:(S.me&&S.me.name)||'',createdAt:T.ts(),updatedAt:T.ts()});location.hash='doc-'+nid;}catch(e){toast(errMsg(e),true);}};
+    try{await setDoc(doc(db,'docs',nid),{type:d.type,title:d.title,date:today(),blocks:blocksOf(d),body:'',items:[],signers:d.signers||[],signerEmails:d.signerEmails||[],number:'DPDC/'+(d.type==='budget'?'BUD':'NOT')+'/'+today().replace(/-/g,'')+'/'+Math.random().toString(36).slice(2,5).toUpperCase(),status:'draft',sigs:{},createdBy:S.email,createdByName:(S.me&&S.me.name)||'',createdAt:T.ts(),updatedAt:T.ts()});location.hash='doc-'+nid;}catch(e){toast(errMsg(e),true);}};
 }
 function confirmBox(title,text,yes,fn){
   const m=document.createElement('div');m.className='modal';m.innerHTML='<div class="box"><h3>'+esc(title)+'</h3><p style="color:var(--muted)">'+esc(text)+'</p><div class="bar" style="justify-content:flex-end"><button class="btn" id="cn">Not now</button><button class="btn primary" id="cy">'+esc(yes)+'</button></div></div>';
