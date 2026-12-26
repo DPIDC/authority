@@ -228,7 +228,7 @@ function shell(inner){
   const waiting=allDocs().filter(d=>mustSign(d)).length;
   const r=route().v;const cur=n=>r===n||(n==='home'&&['doc','form'].includes(r))||(n==='people'&&r==='person')?' aria-current="page"':'';
   return '<header class="top"><div class="in"><img src="'+LOGO+'" alt=""><div><b>DP<span>DC</span> Authority</b><small>'+esc(CLUB)+'</small></div><span class="sp"></span><button class="lnk" id="inst" type="button" hidden>Install app</button><button class="lnk" id="out" type="button">Sign out</button></div></header>'+
-   '<nav class="tabs"><div class="in"><a href="#home"'+cur('home')+'>Home'+(waiting?' <span class="badge">'+waiting+'</span>':'')+'</a><a href="#archive"'+cur('archive')+'>Archive</a><a href="#sig"'+cur('sig')+'>My signature</a>'+(S.owner?'<a href="#people"'+cur('people')+'>People</a>':'')+'</div></nav>'+
+   '<nav class="tabs"><div class="in"><a href="#home"'+cur('home')+'>Home'+(waiting?' <span class="badge">'+waiting+'</span>':'')+'</a><a href="#archive"'+cur('archive')+'>Records</a><a href="#sig"'+cur('sig')+'>My signature</a>'+(S.owner?'<a href="#people"'+cur('people')+'>People</a>':'')+'</div></nav>'+
    '<main class="wrap'+((route().v==='form'&&S.prevOn)?' wide':'')+'">'+inner+'</main>';
 }
 function mustSign(d){return d.status==='pending'&&(d.signerEmails||[]).includes(S.email)&&!(d.sigs&&d.sigs[S.email]);}
@@ -266,9 +266,21 @@ function vHome(){
   return h;
 }
 function vArchive(){
-  const q=(S.q||'').toLowerCase();
-  const ds=allDocs().filter(d=>d.status==='signed'||d.status==='rejected').filter(d=>!q||(d.title||'').toLowerCase().includes(q)||(d.number||'').toLowerCase().includes(q));
-  return '<div class="sec-head"><div><p class="eyebrow">Locked records</p><h2>Archive</h2></div></div><div class="field"><input type="text" id="aq" placeholder="Search title or number" value="'+esc(S.q||'')+'"></div><div class="card">'+(ds.length?ds.map(d=>docRow(d)).join(''):'<div class="state" style="padding:14px;text-align:center;color:var(--muted)">No signed or cancelled documents yet.</div>')+'</div>';
+  const q=(S.q||'').toLowerCase(),f=S.rf||'all';
+  const all=allDocs();
+  const grp=d=>d.status==='signed'?'signed':d.status==='rejected'?'cancelled':'unsigned';
+  const cnt={all:all.length,signed:0,unsigned:0,cancelled:0};all.forEach(d=>cnt[grp(d)]++);
+  const ds=all.filter(d=>f==='all'||grp(d)===f).filter(d=>!q||(d.title||'').toLowerCase().includes(q)||(d.number||'').toLowerCase().includes(q))
+    .sort((a,b)=>((b.date||'')>(a.date||''))?1:-1);
+  const chip=(k,l)=>'<button class="btn'+(f===k?' primary':'')+'" data-rf="'+k+'" style="padding:6px 12px">'+l+' ('+cnt[k]+')</button>';
+  const sel=S.sel||{},nsel=Object.keys(sel).filter(k=>sel[k]).length;
+  let rows;
+  if(!ds.length)rows='<div class="state" style="padding:14px;text-align:center;color:var(--muted)">No documents here.</div>';
+  else if(S.owner&&S.selMode)rows=ds.map(d=>'<label class="row" style="cursor:pointer"><input type="checkbox" data-sel="'+esc(d.id)+'"'+(sel[d.id]?' checked':'')+' style="margin-right:10px;width:20px;height:20px;flex:none"><span class="t"><b>'+esc(d.title||'Untitled')+'</b><small>'+(d.type==='budget'?'Budget':'Notice')+' · '+esc(d.number||'')+' · '+fmtDate(d.date)+'</small></span><span class="pill '+esc(d.status)+'">'+esc(d.status)+'</span></label>').join('');
+  else rows=ds.map(d=>docRow(d)).join('');
+  let tools='';
+  if(S.owner){tools='<div class="bar" style="margin:10px 0 0">'+(S.selMode?'<button class="btn" id="selOff">Done</button><button class="btn red" id="selDel"'+(nsel?'':' disabled')+'>Delete selected ('+nsel+')</button>':'<button class="btn" id="selOn">Select to delete…</button>')+'</div>';}
+  return '<div class="sec-head"><div><p class="eyebrow">All documents</p><h2>Records</h2></div></div><div class="field"><input type="text" id="aq" placeholder="Search title or number" value="'+esc(S.q||'')+'"></div><div class="bar" style="margin:0 0 10px;flex-wrap:wrap">'+chip('all','All')+chip('signed','Signed')+chip('unsigned','Not signed')+chip('cancelled','Cancelled')+'</div><div class="card">'+rows+'</div>'+tools;
 }
 function vSig(){
   const tab=S.sigTab||'draw';
@@ -477,7 +489,7 @@ function vDoc(id){
   const d=allDocs().find(x=>x.id===id);
   if(!d)return '<div class="card state"><b>Document not found</b>It may have been removed, or you may not be allowed to see it.</div>';
   const mine=mustSign(d);const creator=d.createdBy===S.email||S.owner;
-  let h='<a href="#'+(d.status==='signed'||d.status==='rejected'?'archive':'home')+'">← Back</a><div class="sec-head"><div><p class="eyebrow">'+(d.type==='budget'?'Budget':'Notice')+' · <span class="pill '+esc(d.status)+'">'+esc(d.status)+'</span></p><h2>'+esc(d.title)+'</h2></div></div>';
+  let h='<a href="#'+(d.status==='signed'||d.status==='rejected'||S.owner?'archive':'home')+'">← Back</a><div class="sec-head"><div><p class="eyebrow">'+(d.type==='budget'?'Budget':'Notice')+' · <span class="pill '+esc(d.status)+'">'+esc(d.status)+'</span></p><h2>'+esc(d.title)+'</h2></div></div>';
   if(d.status==='signed')h+='<div class="banner lock">🔒 Signed by everyone and locked. It can no longer be changed.</div>';
   if(d.status==='rejected'&&d.rejection)h+='<div class="banner rej"><b>Cancelled by '+esc(d.rejection.name||d.rejection.by)+'</b> on '+esc(fmtTime(d.rejection.at))+'.<br>Reason: '+esc(d.rejection.reason)+'</div>';
   if(mine&&!S.reject)h+='<div class="banner info"><b>Your signature is needed.</b> Read the whole document below. Your signature is added only after you press Accept.</div>';
@@ -490,8 +502,9 @@ function vDoc(id){
   if(d.status==='draft'&&creator){
     h+='<div class="card noprint"><div class="bar" style="margin:0"><a class="btn" href="#edit-'+esc(d.id)+'">Edit</a><button class="btn primary" id="send">Send for signing</button>'+(S.confirmDel?'<button class="btn red" id="delYes">Yes, delete draft</button><button class="btn" id="delNo">Keep</button>':'<button class="btn" id="delAsk">Delete draft</button>')+'</div></div>';
   }
+  if(S.owner&&d.status!=='draft'){h+='<div class="card noprint"><div class="bar" style="margin:0">'+(S.confirmDel?'<button class="btn red" id="ownDelYes">Yes, delete this document</button><button class="btn" id="delNo">Keep</button>':'<button class="btn red" id="delAsk">Delete document (owner)</button>')+'</div></div>';}
   if(d.status==='pending'&&!mine)h+='<div class="banner info">Waiting for: '+(d.signers||[]).filter(s=>!(d.sigs&&d.sigs[s.email])).map(s=>esc(s.name)).join(', ')+'</div>';
-  if(d.status==='signed')h+='<div class="bar noprint"><button class="btn primary" id="print">Print / Save as PDF</button><button class="btn" id="sharepdf">Share or download PDF</button></div>';
+  if(d.status==='signed')h+='<div class="bar noprint"><button class="btn primary" id="print">Print / Save as PDF</button><button class="btn" id="sharepdf">Share or download PDF</button><button class="btn" id="shareimg">Share as image</button></div>';
   if(d.status==='rejected'&&creator&&canCreate())h+='<div class="bar noprint"><button class="btn" id="copy">Make a new draft from this</button></div>';
   return h;
 }
@@ -500,7 +513,15 @@ function vDoc(id){
 function bind(r){
   const out=$('#out');if(out)out.onclick=()=>signOut(auth);
   const ib=$('#inst');if(ib&&!isStandalone()){ib.hidden=false;ib.onclick=async()=>{if(deferredPrompt){deferredPrompt.prompt();try{await deferredPrompt.userChoice;}catch(e){}deferredPrompt=null;}else{const m=document.createElement('div');m.className='modal';m.innerHTML='<div class="box"><h3>Install DPDC Authority</h3><p style="color:var(--muted)">Open the browser menu (⋮ on Android Chrome, or the Share button on iPhone Safari) and choose <b>Install app</b> or <b>Add to Home screen</b>.</p><div class="bar" style="justify-content:flex-end"><button class="btn primary" id="cn">OK</button></div></div>';document.body.appendChild(m);$('#cn',m).onclick=()=>m.remove();}};}
-  if(r.v==='archive'){const q=$('#aq');if(q)q.oninput=()=>{S.q=q.value;const pos=q.selectionStart;render(true);const n=$('#aq');n.focus();n.setSelectionRange(pos,pos);};}
+  if(r.v==='archive'){const q=$('#aq');if(q)q.oninput=()=>{S.q=q.value;const pos=q.selectionStart;render(true);const n=$('#aq');n.focus();n.setSelectionRange(pos,pos);};
+    document.querySelectorAll('[data-rf]').forEach(b=>b.onclick=()=>{S.rf=b.dataset.rf;render(true);});
+    const so=$('#selOn');if(so)so.onclick=()=>{S.selMode=true;S.sel={};render(true);};
+    const sf=$('#selOff');if(sf)sf.onclick=()=>{S.selMode=false;S.sel={};render(true);};
+    document.querySelectorAll('[data-sel]').forEach(c=>c.onchange=()=>{S.sel=S.sel||{};S.sel[c.dataset.sel]=c.checked;render(true);});
+    const sd2=$('#selDel');if(sd2)sd2.onclick=()=>{const ids=Object.keys(S.sel||{}).filter(k=>S.sel[k]);if(!ids.length)return;
+      confirmBox('Delete '+ids.length+' document'+(ids.length>1?'s':'')+'?','They will be removed for everyone, including signatures. This cannot be undone.','Yes, delete',async()=>{
+        try{for(const i of ids)await deleteDoc(doc(db,'docs',i));S.sel={};S.selMode=false;toast('Deleted');}catch(e){toast(errMsg(e),true);}render(true);});};
+  }
   if(r.v==='sig')bindSig();
   if(r.v==='person')bindPerson(r.id);
   if(r.v==='form')bindForm(r);
@@ -672,7 +693,7 @@ function bindForm(r){
     }catch(err){toast(errMsg(err),true);}};
 }
 
-async function makePdf(d){
+async function makePdf(d,asPng){
   await loadScript(CDN.h2c);await loadScript(CDN.jspdf);
   const css=[...document.querySelectorAll('style')].map(x=>x.textContent).join('\n');
   const fr=document.createElement('iframe');fr.style.cssText='position:fixed;left:-10000px;top:0;width:794px;height:1200px;border:0;visibility:hidden';
@@ -690,14 +711,15 @@ async function makePdf(d){
     const PH=1123,MT=40,MB=40;let y=0;const pages=[];
     while(y<total-2){const usable=pages.length?PH-MT-MB:PH-MB;const limit=y+usable;if(limit>=total){pages.push([y,total]);break;}
       let cut=null;for(const c of sorted){if(c>y+60&&c<=limit)cut=c;}if(cut===null)cut=limit;pages.push([y,cut]);y=cut;}
-    const {jsPDF}=window.jspdf;const pdf=new jsPDF({unit:'px',format:[794,1123],hotfixes:['px_scaling']});
+    const {jsPDF}=window.jspdf;const pdf=asPng?null:new jsPDF({unit:'px',format:[794,1123],hotfixes:['px_scaling']});const pngs=[];
     for(let i=0;i<pages.length;i++){
       const [y0,y1]=pages[i];
       const cv=await window.html2canvas(L,{scale:2,backgroundColor:'#fff',useCORS:true,x:0,y:y0,width:794,height:y1-y0,windowWidth:794,scrollX:0,scrollY:0});
+      if(asPng){pngs.push(await new Promise(r=>cv.toBlob(r,'image/png')));continue;}
       if(i>0)pdf.addPage([794,1123]);
       pdf.addImage(cv.toDataURL('image/jpeg',0.93),'JPEG',0,i?MT:0,794,y1-y0);
     }
-    return pdf.output('blob');
+    return asPng?pngs:pdf.output('blob');
   }finally{fr.remove();}
 }
 function bindDoc(id){
@@ -717,18 +739,25 @@ function bindDoc(id){
   const sd=$('#send');if(sd)sd.onclick=()=>{if(!(d.signerEmails||[]).length){toast('Edit the draft and choose who must sign first.',true);return;}
     confirmBox('Send for signing?','After sending you can no longer edit it. Each signer will read it and press Accept.','Send',async()=>{try{await updateDoc(doc(db,'docs',id),{status:'pending',sentAt:T.ts()});toast('Sent for signing');}catch(e){toast(errMsg(e),true);}});};
   const da=$('#delAsk');if(da)da.onclick=()=>{S.confirmDel=true;render(true);};const dn=$('#delNo');if(dn)dn.onclick=()=>{S.confirmDel=false;render(true);};
-  const dy=$('#delYes');if(dy)dy.onclick=async()=>{try{await deleteDoc(doc(db,'docs',id));S.confirmDel=false;toast('Draft deleted');location.hash='home';}catch(e){toast(errMsg(e),true);}};
+  const dy=$('#delYes')||$('#ownDelYes');if(dy)dy.onclick=async()=>{try{await deleteDoc(doc(db,'docs',id));S.confirmDel=false;toast('Deleted');location.hash=S.owner?'archive':'home';}catch(e){toast(errMsg(e),true);}};
   const pr=$('#print');if(pr)pr.onclick=()=>window.print();
-  const spb=$('#sharepdf');if(spb)spb.onclick=async()=>{
-    const m=document.createElement('div');m.className='modal';m.innerHTML='<div class="box"><h3>PDF to share</h3><p id="pm" style="color:var(--muted)">Creating the PDF… this takes a few seconds.</p><div class="bar" id="pbtns" style="justify-content:flex-end"><button class="btn" id="pclose">Close</button></div></div>';document.body.appendChild(m);
+  const base=('DPDC-'+(d.number||'document')).replace(/[^A-Za-z0-9\-]+/g,'-');
+  const dl=(blob,fn)=>{const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);};
+  const shareModal=async(png)=>{
+    const m=document.createElement('div');m.className='modal';m.innerHTML='<div class="box"><h3>'+(png?'Image to share':'PDF to share')+'</h3><p id="pm" style="color:var(--muted)">Creating the '+(png?'image':'PDF')+'… this takes a few seconds.</p><div class="bar" id="pbtns" style="justify-content:flex-end"><button class="btn" id="pclose">Close</button></div></div>';document.body.appendChild(m);
     $('#pclose',m).onclick=()=>m.remove();
-    try{const blob=await makePdf(d);const fn=('DPDC-'+(d.number||'document')).replace(/[^A-Za-z0-9\-]+/g,'-')+'.pdf';const file=new File([blob],fn,{type:'application/pdf'});
-      $('#pm',m).textContent='Your PDF is ready ('+Math.round(blob.size/1024)+' KB). The text in this PDF is an image, so it cannot be selected. For a text PDF use Print / Save as PDF.';
-      const bt=$('#pbtns',m);
-      if(navigator.canShare&&navigator.canShare({files:[file]})){const sb=document.createElement('button');sb.className='btn primary';sb.textContent='Share…';sb.onclick=async()=>{try{await navigator.share({files:[file],title:d.title||'DPDC document'});}catch(e){if(e&&e.name!=='AbortError')toast('Could not open sharing. Use Download instead.',true);}};bt.appendChild(sb);}
-      const db2=document.createElement('button');db2.className='btn'+(navigator.canShare&&navigator.canShare({files:[file]})?'':' primary');db2.textContent='Download';db2.onclick=()=>{const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);};bt.appendChild(db2);
-    }catch(e){$('#pm',m).textContent=(e&&e.message)||'Could not create the PDF.';}
+    try{
+      let files,sz;
+      if(png){const bl=await makePdf(d,true);files=bl.map((b,i)=>new File([b],base+(bl.length>1?'-page'+(i+1):'')+'.png',{type:'image/png'}));sz=bl.reduce((t,b)=>t+b.size,0);}
+      else{const bl=await makePdf(d);files=[new File([bl],base+'.pdf',{type:'application/pdf'})];sz=bl.size;}
+      $('#pm',m).textContent=png?('Ready: '+files.length+' image'+(files.length>1?'s (one per page)':'')+', '+Math.round(sz/1024)+' KB. Images are handy for WhatsApp or Messenger.'):('Your PDF is ready ('+Math.round(sz/1024)+' KB). The text in this PDF is an image, so it cannot be selected. For a text PDF use Print / Save as PDF.');
+      const bt=$('#pbtns',m);const can=navigator.canShare&&navigator.canShare({files});
+      if(can){const sb=document.createElement('button');sb.className='btn primary';sb.textContent='Share…';sb.onclick=async()=>{try{await navigator.share({files,title:d.title||'DPDC document'});}catch(e){if(e&&e.name!=='AbortError')toast('Could not open sharing. Use Download instead.',true);}};bt.appendChild(sb);}
+      const db2=document.createElement('button');db2.className='btn'+(can?'':' primary');db2.textContent='Download';db2.onclick=()=>{files.forEach((f,i)=>setTimeout(()=>dl(f,f.name),i*400));};bt.appendChild(db2);
+    }catch(e){$('#pm',m).textContent=(e&&e.message)||'Could not create the file.';}
   };
+  const spb=$('#sharepdf');if(spb)spb.onclick=()=>shareModal(false);
+  const sib=$('#shareimg');if(sib)sib.onclick=()=>shareModal(true);
   const cp=$('#copy');if(cp)cp.onclick=async()=>{const nid='d'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
     try{await setDoc(doc(db,'docs',nid),{type:d.type,title:d.title,date:today(),blocks:blocksOf(d),body:'',items:[],signers:d.signers||[],signerEmails:d.signerEmails||[],number:'DPDC/'+(d.type==='budget'?'BUD':'NOT')+'/'+today().replace(/-/g,'')+'/'+Math.random().toString(36).slice(2,5).toUpperCase(),status:'draft',sigs:{},createdBy:S.email,createdByName:(S.me&&S.me.name)||'',createdAt:T.ts(),updatedAt:T.ts()});location.hash='doc-'+nid;}catch(e){toast(errMsg(e),true);}};
 }
